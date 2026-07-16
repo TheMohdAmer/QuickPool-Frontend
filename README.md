@@ -1,10 +1,47 @@
-# 🚗 QuickPool Frontend
+<h1 align="center">🚗 QuickPoolRide Frontend</h1>
+
+<p align="center">
+A ride-sharing web application built with <strong>React</strong> and <strong>Vite</strong>.
+</p>
+
+
+
+<p align="center">
+
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![Vite](https://img.shields.io/badge/Vite-7-purple?logo=vite)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4-06B6D4?logo=tailwindcss)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript)
+![Shadcn UI](https://img.shields.io/badge/Shadcn-UI-black)
+
+</p>
+
+
+
 
 QuickPool is a ride-sharing web application that allows drivers to publish rides and passengers to search and book available trips. It also provides an admin panel to manage rides, bookings, users, and fare settings.
 
 > **Note:** This repository contains only the frontend. The backend is being developed separately using Spring Boot.
 
 ---
+
+## 📸 Application Screenshots
+
+### 🏠 Landing Page & How It Works
+
+<p align="center">
+  <img src="./ScreenShots/QuickPoolRide_Landing_page.png" width="48%" alt="Landing Page"/>
+  <img src="./ScreenShots/How_It_works_page.png" width="48%" alt="How It Works"/>
+</p>
+
+### 🔐 Login & Features
+
+<p align="center">
+  <img src="./ScreenShots/Login_Page.png" width="48%" alt="Login Page"/>
+  <img src="./ScreenShots/Features_page.png" width="48%" alt="Features"/>
+</p>
+
+
 
 ## 🚀 Features
 
