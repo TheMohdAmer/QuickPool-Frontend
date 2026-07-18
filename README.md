@@ -19,7 +19,7 @@ A ride-sharing web application built with <strong>React</strong> and <strong>Vit
 
 
 
-QuickPool is a ride-sharing web application that allows drivers to publish rides and passengers to search and book available trips. It also provides an admin panel to manage rides, bookings, users, and fare settings.
+QuickPool is a ride-sharing web application that allows drivers to publish rides and passengers to search and book available trips. It also provides an admin panel to manage rides, bookings, users, and fare settings. 
 
 > **Note:** This repository contains only the frontend. The backend is being developed separately using Spring Boot.
 
