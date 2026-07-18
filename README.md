@@ -69,6 +69,7 @@ QuickPool is a ride-sharing web application that allows drivers to publish rides
 - React
 - Vite
 - React Router
+- Reduxjs Toolkit
 - Tailwind CSS
 - Shadcn UI
 - Context API
