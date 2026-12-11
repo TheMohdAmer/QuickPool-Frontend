@@ -1,49 +1,92 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import api, { formatApiError } from "../lib/api";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null); // null = checking, false = anonymous
+  const [user, setUser] = useState(null);
   const [ready, setReady] = useState(false);
 
-  const refresh = useCallback(async () => {
-    try {
-      const { data } = await api.get("/auth/me");
-      setUser(data.user);
-    } catch {
+  // Load user from localStorage on app start
+  useEffect(() => {
+    const storedUser = localStorage.getItem("qpr_user");
+
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    } else {
       setUser(false);
-    } finally {
-      setReady(true);
     }
+
+    setReady(true);
   }, []);
 
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
-
+  // Login
   const login = async (email, password) => {
-    const { data } = await api.post("/auth/login", { email, password });
-    if (data.token) localStorage.setItem("qpr_token", data.token);
-    setUser(data.user);
-    return data.user;
+    const { data } = await api.post("/auth/login", {
+      email,
+      password,
+    });
+
+    localStorage.setItem("qpr_token", data.token);
+    localStorage.setItem("qpr_user", JSON.stringify(data));
+
+    setUser(data);
+
+    return data;
   };
 
+  // Register
   const register = async (payload) => {
     const { data } = await api.post("/auth/register", payload);
-    if (data.token) localStorage.setItem("qpr_token", data.token);
-    setUser(data.user);
-    return data.user;
+
+    localStorage.setItem("qpr_token", data.token);
+    localStorage.setItem("qpr_user", JSON.stringify(data));
+
+    setUser(data);
+
+    return data;
   };
 
-  const logout = async () => {
-    try { await api.post("/auth/logout"); } catch {}
+  const updateProfile = async (payload) => {
+    const { data } = await api.put("/users/me", payload);
+    const { token, ...updatedUser } = data;
+
+    if (!token) {
+      throw new Error("Profile update response did not include an authentication token");
+    }
+
+    localStorage.setItem("qpr_token", token);
+    localStorage.setItem("qpr_user", JSON.stringify(updatedUser));
+    setUser(updatedUser);
+
+    return updatedUser;
+  };
+
+  // Logout
+  const logout = () => {
     localStorage.removeItem("qpr_token");
+    localStorage.removeItem("qpr_user");
+
     setUser(false);
   };
 
   return (
-    <AuthContext.Provider value={{ user, ready, login, register, logout, refresh, formatApiError }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        ready,
+        login,
+        register,
+        updateProfile,
+        logout,
+        formatApiError,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

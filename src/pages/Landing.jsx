@@ -1,8 +1,7 @@
-﻿import React from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
-import { Car, MapPin, Users, Leaf, ArrowRight, Search, IndianRupee } from "lucide-react";
+import { Car, MapPin, Users, Leaf, ArrowRight, IndianRupee } from "lucide-react";
 
 export default function Landing() {
   return (
@@ -22,7 +21,7 @@ export default function Landing() {
               <span className="hero-outline">Pollute less.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base sm:text-lg text-foreground/70 leading-relaxed">
-              QuickPoolRide connects drivers with empty seats to passengers heading the same
+              Car Pooling connects drivers with empty seats to passengers heading the same
               way. Publish a ride, find a match, split the fare — it's that simple.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -103,7 +102,7 @@ export default function Landing() {
           <div className="mt-12 grid md:grid-cols-3 gap-6">
             {[
               { icon: Car, title: "Publish or search", desc: "Drivers post pickup, destination, seats and fare. Passengers search by route & date.", num: "01" },
-              { icon: Users, title: "Confirm a match", desc: "Book instantly. Drivers see who's on-board with contact details.", num: "02" },
+              { icon: Users, title: "Confirm a match", desc: "Send a booking request and travel once the ride owner confirms.", num: "02" },
               { icon: MapPin, title: "Ride & split", desc: "Meet up, ride together, split the fare. Cleaner cities, lighter wallets.", num: "03" },
             ].map((step) => (
               <Card key={step.num} className="p-8 bg-white border border-border rounded-xl relative">
@@ -125,7 +124,7 @@ export default function Landing() {
       <section id="features" className="border-t border-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-20 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 lg:sticky lg:top-24 self-start">
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Why QuickPoolRide</div>
+            <div className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Why Car Pooling</div>
             <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold tracking-tight">
               Built for real commuters.
             </h2>
@@ -168,7 +167,7 @@ export default function Landing() {
               Your seat is waiting.
             </h2>
             <p className="mt-4 text-lg opacity-80 max-w-lg">
-              Join the QuickPoolRide community and turn every commute into a cheaper, greener,
+              Join the Car Pooling community and turn every commute into a cheaper, greener,
               friendlier ride.
             </p>
           </div>
@@ -184,7 +183,7 @@ export default function Landing() {
 
       <footer className="border-t border-border bg-background">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-8 flex flex-wrap gap-3 justify-between text-sm text-muted-foreground">
-          <div>© {new Date().getFullYear()} QuickPoolRide</div>
+          <div>© {new Date().getFullYear()} Car Pooling</div>
           <div>Built for commuters. Powered by community.</div>
         </div>
       </footer>

@@ -1,4 +1,4 @@
-<h1 align="center">🚗 QuickPoolRide Frontend</h1>
+<h1 align="center">🚗 Car Pooling Frontend</h1>
 
 <p align="center">
 A ride-sharing web application built with <strong>React</strong> and <strong>Vite</strong>.
@@ -19,7 +19,7 @@ A ride-sharing web application built with <strong>React</strong> and <strong>Vit
 
 
 
-QuickPool is a ride-sharing web application that allows drivers to publish rides and passengers to search and book available trips. It also provides an admin panel to manage rides, bookings, users, and fare settings. 
+QuickPool is a multi-service platform featuring Car Pooling for shared rides, with Tours n Travels, FarmHouse Bookings, and Courier & Parcel services planned next. Users can access passenger and ride-publisher features from the same account, while admins manage rides, bookings, users, and fare settings.
 
 > **Note:** This repository contains only the frontend. The backend is being developed separately using Spring Boot.
 
@@ -45,14 +45,11 @@ QuickPool is a ride-sharing web application that allows drivers to publish rides
 
 ## 🚀 Features
 
-### Passenger
-- Register and Login
+### User
+- Register and log in once to use both passenger and ride-publisher features
 - Search available rides
 - Book rides
 - View booking history
-
-### Driver
-- Register and Login
 - Publish new rides
 - Manage posted rides
 
@@ -97,8 +94,10 @@ src/
 ├── pages/
 │   ├── admin/
 │   ├── auth/
-│   ├── driver/
-│   ├── passenger/
+│   ├── rides/
+│   ├── user/
+│   ├── ServiceComingSoon.jsx
+│   ├── ServicesHome.jsx
 │   └── Landing.jsx
 │
 ├── App.jsx

@@ -1,5 +1,6 @@
-﻿import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useAuth } from '../../context/AuthContext';
 import api, { formatApiError } from '../../lib/api';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -17,7 +18,8 @@ import {
   DialogDescription,
 } from '../../components/ui/dialog';
 
-export default function PassengerDashboard() {
+export default function SearchRides() {
+  const { user } = useAuth();
   const [search, setSearch] = useState({ pickup: '', destination: '', date: '' });
   const [applied, setApplied] = useState(null);
   const [selectedRide, setSelectedRide] = useState(null);
@@ -28,9 +30,8 @@ export default function PassengerDashboard() {
     queryKey: ['rides', applied],
     queryFn: async () => {
       const params = {};
-      if (applied?.pickup) params.pickup = applied.pickup;
+      if (applied?.pickup) params.source = applied.pickup;
       if (applied?.destination) params.destination = applied.destination;
-      if (applied?.date) params.date = applied.date;
       const { data } = await api.get('/rides/search', { params });
       return data;
     },
@@ -46,8 +47,8 @@ export default function PassengerDashboard() {
     if (!selectedRide) return;
     setBooking(true);
     try {
-      await api.post('/bookings', { ride_id: selectedRide.id, seats });
-      toast.success('Ride booked! Check My bookings.');
+      await api.post('/bookings', { rideId: selectedRide.id, seatsBooked: seats });
+      toast.success('Booking request sent. The ride owner will confirm it.');
       setSelectedRide(null);
       q.refetch();
     } catch (err) {
@@ -59,7 +60,6 @@ export default function PassengerDashboard() {
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Passenger</div>
       <h1 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight">Search a ride</h1>
 
       <Card className="mt-8 p-6 bg-white border border-border rounded-xl">
@@ -135,8 +135,13 @@ export default function PassengerDashboard() {
                 ride={r}
                 testId={`ride-item-${r.id}`}
                 action={
+                  String(r.offeredById) === String(user?.userId ?? user?.id) ? (
+                    <span className="text-sm font-semibold text-muted-foreground">
+                      Your ride — you cannot book your own offer
+                    </span>
+                  ) : (
                   <Button
-                    disabled={r.seats_available < 1}
+                    disabled={(r.availableSeats ?? r.seats_available ?? 0) < 1}
                     onClick={() => {
                       setSeats(1);
                       setSelectedRide(r);
@@ -144,8 +149,9 @@ export default function PassengerDashboard() {
                     className="rounded-full bg-accent hover:bg-accent/90"
                     data-testid={`book-btn-${r.id}`}
                   >
-                    {r.seats_available < 1 ? 'Full' : 'Book seat'}
+                    {(r.availableSeats ?? r.seats_available ?? 0) < 1 ? 'Full' : 'Book seat'}
                   </Button>
+                  )
                 }
               />
             ))}
@@ -158,14 +164,14 @@ export default function PassengerDashboard() {
           <DialogHeader>
             <DialogTitle>Book this ride</DialogTitle>
             <DialogDescription>
-              {selectedRide && `${selectedRide.pickup} → ${selectedRide.destination}`}
+              {selectedRide && `${selectedRide.source || selectedRide.pickup} → ${selectedRide.destination}`}
             </DialogDescription>
           </DialogHeader>
           {selectedRide && (
             <div className="space-y-4">
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Fare per seat</span>
-                <span className="font-semibold">₹{selectedRide.fare_per_seat}</span>
+                <span className="font-semibold">₹{selectedRide.pricePerPerson ?? selectedRide.fare_per_seat}</span>
               </div>
               <div>
                 <Label htmlFor="seats">Number of seats</Label>
@@ -173,16 +179,16 @@ export default function PassengerDashboard() {
                   id="seats"
                   type="number"
                   min={1}
-                  max={selectedRide.seats_available}
+                  max={selectedRide.availableSeats ?? selectedRide.seats_available}
                   value={seats}
-                  onChange={(e) => setSeats(Math.max(1, Math.min(selectedRide.seats_available, Number(e.target.value) || 1)))}
+                  onChange={(e) => setSeats(Math.max(1, Math.min(selectedRide.availableSeats ?? selectedRide.seats_available, Number(e.target.value) || 1)))}
                   className="mt-1.5"
                   data-testid="booking-seats-input"
                 />
               </div>
               <div className="flex justify-between font-display text-lg font-bold">
                 <span>Total</span>
-                <span>₹{seats * selectedRide.fare_per_seat}</span>
+                <span>₹{seats * (selectedRide.pricePerPerson ?? selectedRide.fare_per_seat)}</span>
               </div>
             </div>
           )}

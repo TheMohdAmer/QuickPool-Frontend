@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import api, { formatApiError } from '../../lib/api';
 import { Card } from '../../components/ui/card';
@@ -7,9 +7,6 @@ import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
 import {
   Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
   SelectItem,
 } from '../../components/ui/select';
 import { toast } from 'sonner';
@@ -66,20 +63,18 @@ export default function AdminFares() {
           <h2 className="font-display text-xl font-bold tracking-tight">Add / update</h2>
           <form onSubmit={submit} className="mt-4 space-y-4" data-testid="fare-form">
             <div>
-              <Label>Vehicle type</Label>
+              <Label htmlFor="fare-vehicle-type">Vehicle type</Label>
               <Select
+                id="fare-vehicle-type"
                 value={form.vehicle_type}
                 onValueChange={(v) => setForm((f) => ({ ...f, vehicle_type: v }))}
+                className="mt-1.5"
+                data-testid="fare-vehicle-select"
               >
-                <SelectTrigger className="mt-1.5" data-testid="fare-vehicle-select">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="bg-white">
-                  <SelectItem value="sedan">Sedan</SelectItem>
-                  <SelectItem value="suv">SUV</SelectItem>
-                  <SelectItem value="hatchback">Hatchback</SelectItem>
-                  <SelectItem value="bike">Bike</SelectItem>
-                </SelectContent>
+                <SelectItem value="sedan">Sedan</SelectItem>
+                <SelectItem value="suv">SUV</SelectItem>
+                <SelectItem value="hatchback">Hatchback</SelectItem>
+                <SelectItem value="bike">Bike</SelectItem>
               </Select>
             </div>
             <div>
