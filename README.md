@@ -27,18 +27,24 @@ QuickPool is a multi-service platform featuring Car Pooling for shared rides, wi
 
 ## 📸 Application Screenshots
 
-### 🏠 Landing Page & How It Works
+### 🏠 Quick Services & Car Pooling
 
 <p align="center">
-  <img src="./ScreenShots/QuickPoolRide_Landing_page.png" width="48%" alt="Landing Page"/>
-  <img src="./ScreenShots/How_It_works_page.png" width="48%" alt="How It Works"/>
+  <img src="./ScreenShots/Quick%20Services%20Landing%20Page.png" width="48%" alt="Quick Services landing page"/>
+  <img src="./ScreenShots/QuickPoolRide%20Home.png" width="48%" alt="Car Pooling user dashboard"/>
 </p>
 
-### 🔐 Login & Features
+### 👤 User Profile
 
 <p align="center">
-  <img src="./ScreenShots/Login_Page.png" width="48%" alt="Login Page"/>
-  <img src="./ScreenShots/Features_page.png" width="48%" alt="Features"/>
+  <img src="./ScreenShots/User%20Profile%20Page.png" width="80%" alt="Quick Services user profile and navigation"/>
+</p>
+
+### 📱 Mobile Views
+
+<p align="center">
+  <img src="./ScreenShots/User%20Home%20Page%20Movile%20View.png" width="32%" alt="Quick Services home page on mobile"/>
+  <img src="./ScreenShots/User%20Profile%20Page%20Mobile%20View.png" width="32%" alt="Quick Services profile page on mobile"/>
 </p>
 
 
